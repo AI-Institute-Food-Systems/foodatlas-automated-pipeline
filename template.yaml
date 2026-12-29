@@ -5,7 +5,7 @@ Description: FoodAtlas' pipeline for automated data collection and validation
 Globals:
   Function:
     Timeout: 30
-    Runtime: nodejs20.x
+    Runtime: nodejs22.x
     Architectures:
       - x86_64
     Tracing: Active
