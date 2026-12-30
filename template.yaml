@@ -2,6 +2,13 @@ AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 Description: FoodAtlas' pipeline for automated data collection and validation
 
+Parameters:
+  ResendApiKey:
+    Type: String
+    NoEcho: true
+    MinLength: 1
+    Description: Resend API key for email notifications
+
 Globals:
   Function:
     Timeout: 30
@@ -13,7 +20,7 @@ Globals:
       LogFormat: JSON
     Environment:
       Variables:
-        RESEND_API_KEY: re_M7bGnJeW_KDvY6N1czMdQP3HqLjznCzpn
+        RESEND_API_KEY: !Ref ResendApiKey
         BUCKET_NAME: foodatlas-scrape-bucket
   Api:
     TracingEnabled: true

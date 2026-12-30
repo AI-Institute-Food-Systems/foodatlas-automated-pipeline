@@ -27,3 +27,5 @@ To deploy and work with this application, you need:
 ## Deployment
 
 Deploy the application using the SAM CLI with the npm scripts defined in package.json. All resources are being deployed under the AIFS root account with username aifs@ucdavis.edu.
+
+Pass the Resend API key at deploy time. Do not commit it: `sam deploy --parameter-overrides ResendApiKey="$RESEND_API_KEY"`.
